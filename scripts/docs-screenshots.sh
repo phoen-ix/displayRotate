@@ -2,7 +2,7 @@
 # Renders the docs screenshots: the docs tour in tests/DisplayRotate.DocsTests (Category=Docs; the
 # rest of the project is the e2e suite, scripts/e2e.sh) builds the app's real windows and saves
 # them as PNGs into $1 (default docs/screenshots). Windows only (Git Bash, or the
-# docs-screenshots workflow on windows-latest): the windows need a desktop session to draw.
+# docs-screenshots workflow on windows-2025): the windows need a desktop session to draw.
 # The title bars show the latest release tag; DOCS_VERSION overrides it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
