@@ -10,6 +10,7 @@
     <Version>0.0.0-dev</Version>
 
     <Product>DisplayRotate</Product>
+    <Description>Rotates any display on Windows 10 and 11 from the tray, a hotkey or the command line.</Description>
     <Company>phoen-ix</Company>
     <Authors>phoen-ix</Authors>
     <Copyright>Copyright (c) 2025 phoen-ix</Copyright>
