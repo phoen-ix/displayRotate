@@ -11,7 +11,7 @@ hotkeys to any display and angle, and have your preferred orientations come back
 A native Windows app (C# / .NET 11, WinForms), using the same Win32 display API the Settings
 app does (`ChangeDisplaySettingsEx`).
 
-## Install
+## Quick start
 
 Everything is on the [latest release](https://github.com/phoen-ix/displayRotate/releases/latest):
 
