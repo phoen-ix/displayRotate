@@ -164,7 +164,7 @@ installers with `makensis`. They run the same steps as the release job in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml). [`packaging/README.md`](packaging/README.md)
 explains the installer.
 
-- **Releases are automatic.** A push to `master` whose commits include a Conventional-Commit
+- **Releases are automatic.** A push to `main` whose commits include a Conventional-Commit
   `feat:` or `fix:` tags and publishes the next version once every check has passed. That
   includes a real install, upgrade and uninstall on a Windows runner.
 - Other types (`docs:`, `ci:`, `chore:`, `refactor:`) release nothing.
@@ -191,7 +191,7 @@ dialog, the Identify overlay and `DisplayRotate.exe` on a Windows desktop. Updat
 against a fake GitHub, and no display is turned. [`tests/COVERAGE.md`](tests/COVERAGE.md) maps
 every feature to its test, or says why there is none.
 
-- **On GitHub:** CI's `e2e` job (windows-latest) runs it on every push to master and every
+- **On GitHub:** CI's `e2e` job (windows-latest) runs it on every push to main and every
   pull request, without retries. A red run holds back the release.
 - **On Windows** (Git Bash): `bash scripts/e2e.sh`. It uses your own settings file and
   autostart entry, and puts both back afterwards. The tray tests skip while DisplayRotate runs,

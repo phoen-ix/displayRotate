@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       bump:
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to a PR cancels the run it supersedes. Runs on master never cancel: one of them
+# A newer push to a PR cancels the run it supersedes. Runs on main never cancel: one of them
 # may be half-way through tagging a release.
 concurrency:
   group: ci-${{ github.ref }}
@@ -315,7 +315,7 @@ jobs:
 
   version:
     if: >-
-      github.ref == 'refs/heads/master' &&
+      github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, linux, installer, installer-smoke, e2e]
     runs-on: ubuntu-latest
@@ -494,7 +494,7 @@ jobs:
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           tag_name: ${{ needs.version.outputs.new_tag }}
-          # Pin the tag to the commit this job built. Without it the API tags master's HEAD at
+          # Pin the tag to the commit this job built. Without it the API tags main's HEAD at
           # publish time, so a push landing mid-build would get a tag for code it never built.
           target_commitish: ${{ github.sha }}
           name: DisplayRotate ${{ needs.version.outputs.new_tag }}
