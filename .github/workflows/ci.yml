@@ -23,7 +23,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Every action is pinned to a commit SHA (Dependabot proposes the bumps, .github/dependabot.yml).
+# Every action is pinned to a commit SHA (`fleet outdated` reports newer releases).
 # The release job needs every other job, and a test (InstallerContractTests) keeps it that way.
 jobs:
   build:
